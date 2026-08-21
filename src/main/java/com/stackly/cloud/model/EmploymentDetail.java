@@ -29,7 +29,7 @@ public class EmploymentDetail {
     
     private LocalDate hireDate;
     
-    private String employmentType; // Full-time, Part-time, Contract, etc.
+    private String employmentType;
     
     private BigDecimal salary;
 }
