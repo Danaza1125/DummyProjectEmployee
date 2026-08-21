@@ -55,4 +55,10 @@ public class EmployeeController {
             @Valid @RequestBody SkillDto skillDto) {
         return ResponseEntity.ok(employeeService.addSkill(id, skillDto));
     }
+
+    @GetMapping("/count")
+    public ResponseEntity<Long> getEmployeeCount()
+    {
+        return ResponseEntity.ok(employeeService.getEmployeeCount());
+    }
 }
