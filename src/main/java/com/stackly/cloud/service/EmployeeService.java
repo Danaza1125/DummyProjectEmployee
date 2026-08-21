@@ -135,4 +135,10 @@ public class EmployeeService {
                 detailDto, docDtos, skillDtos
         );
     }
+    @Transactional(readOnly = true)
+    public EmployeeDto getEmployeeByEmail(String email) {
+        Employee employee = employeeRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("Employee not found"));
+        return mapToDto(employee);
+    }
 }

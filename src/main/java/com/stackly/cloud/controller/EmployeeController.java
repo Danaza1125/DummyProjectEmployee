@@ -55,4 +55,8 @@ public class EmployeeController {
             @Valid @RequestBody SkillDto skillDto) {
         return ResponseEntity.ok(employeeService.addSkill(id, skillDto));
     }
+    @GetMapping("/search")
+    public ResponseEntity<EmployeeDto> getEmployeeByEmail(@RequestParam String email) {
+        return ResponseEntity.ok(employeeService.getEmployeeByEmail(email));
+    }
 }
