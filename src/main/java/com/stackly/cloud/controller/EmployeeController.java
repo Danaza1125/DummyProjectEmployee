@@ -55,4 +55,15 @@ public class EmployeeController {
             @Valid @RequestBody SkillDto skillDto) {
         return ResponseEntity.ok(employeeService.addSkill(id, skillDto));
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deleteEmployee(@PathVariable Long id) {
+        employeeService.deleteEmployee(id);
+        return ResponseEntity.ok("Employee deleted successfully");
+    }
+
+    @GetMapping("/count")
+    public long getEmployeeCount() {
+        return employeeService.getEmployeeCount();
+    }
 }
