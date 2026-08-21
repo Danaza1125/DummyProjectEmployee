@@ -114,6 +114,11 @@ public class EmployeeService {
         return mapToDto(employee);
     }
 
+    @Transactional(readOnly = true)
+    public long getEmployeeCount() {
+        return employeeRepository.count();
+    }
+
     private EmployeeDto mapToDto(Employee e) {
         EmploymentDetailDto detailDto = null;
         if (e.getEmploymentDetail() != null) {
