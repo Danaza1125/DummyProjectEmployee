@@ -98,6 +98,12 @@ public class EmployeeService {
     }
 
     @Transactional
+    public long getEmployeeCount()
+    {
+        return employeeRepository.count();
+    }
+
+    @Transactional
     public EmployeeDto addSkill(Long employeeId, SkillDto skillDto) {
         Employee employee = employeeRepository.findById(employeeId)
                 .orElseThrow(() -> new RuntimeException("Employee not found"));
