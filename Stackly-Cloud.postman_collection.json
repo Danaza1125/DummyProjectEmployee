@@ -1,8 +1,8 @@
 {
   "info": {
-    "name": "Stackly Cloud - Employee API",
-    "_postman_id": "stackly-cloud-employee-api",
-    "description": "CRUD operations for the Stackly Cloud Employee API running on http://localhost:8080",
+    "name": "Stackly Cloud - Employee API (Updated)",
+    "_postman_id": "stackly-cloud-employee-api-updated",
+    "description": "CRUD + search/filter operations for the Stackly Cloud Employee API running on http://localhost:8080. Includes Swagger UI at {{baseUrl}}/swagger-ui.html",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -109,7 +109,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"documentType\": \"ID Proof\",\n  \"documentName\": \"Aadhaar Card\",\n  \"documentUrl\": \"https://storage.stackly.com/docs/aadhaar-john.pdf\",\n  \"uploadDate\": \"2024-03-01T10:00:00\"\n}"
+              "raw": "{\n  \"documentType\": \"Resume\",\n  \"documentName\": \"John_Doe_Resume.pdf\",\n  \"documentUrl\": \"https://storage.stackly.com/docs/john_doe_resume.pdf\"\n}"
             }
           },
           "response": []
@@ -133,8 +133,75 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Java\",\n  \"level\": \"Expert\",\n  \"certificationName\": \"Oracle Certified Professional\",\n  \"issueDate\": \"2022-08-20\"\n}"
+              "raw": "{\n  \"name\": \"Java\",\n  \"level\": \"Expert\",\n  \"certificationName\": \"Oracle Certified Professional\",\n  \"issueDate\": \"2022-06-01\"\n}"
             }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Skills By Employee ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/employees/{{employeeId}}/skills",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "employees", "{{employeeId}}", "skills"]
+            },
+            "description": "NEW: Returns just the list of skills for one employee."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Search & Filters (NEW)",
+      "item": [
+        {
+          "name": "Search Employees By Skill",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/employees/search?skill=Java",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "employees", "search"],
+              "query": [
+                { "key": "skill", "value": "Java" }
+              ]
+            },
+            "description": "NEW: Returns employees who have a skill matching the given name (case-insensitive, partial match)."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Recently Added Employees",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/employees/recently-added?days=7",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "employees", "recently-added"],
+              "query": [
+                { "key": "days", "value": "7" }
+              ]
+            },
+            "description": "NEW: Returns employees created within the last N days. Defaults to 7 if 'days' is omitted."
+          },
+          "response": []
+        },
+        {
+          "name": "Check Employee Exists",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/employees/{{employeeId}}/exists",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "employees", "{{employeeId}}", "exists"]
+            },
+            "description": "NEW: Lightweight existence check. Returns true/false without loading the full employee object."
           },
           "response": []
         }
