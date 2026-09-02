@@ -11,6 +11,7 @@ import com.stackly.cloud.model.Skill;
 import com.stackly.cloud.repository.DocumentRepository;
 import com.stackly.cloud.repository.EmployeeRepository;
 import com.stackly.cloud.repository.SkillRepository;
+import com.stackly.cloud.common.exception.ResourceNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -56,14 +57,14 @@ public class EmployeeService {
     @Transactional(readOnly = true)
     public EmployeeDto getEmployeeById(Long id) {
         Employee employee = employeeRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Employee not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Employee not found"));
         return mapToDto(employee);
     }
 
     @Transactional
     public EmployeeDto updateEmploymentDetails(Long employeeId, EmploymentDetailDto detailDto) {
         Employee employee = employeeRepository.findById(employeeId)
-                .orElseThrow(() -> new RuntimeException("Employee not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Employee not found"));
 
         EmploymentDetail detail = employee.getEmploymentDetail();
         if (detail == null) {
@@ -84,7 +85,7 @@ public class EmployeeService {
     @Transactional
     public EmployeeDto addDocument(Long employeeId, DocumentDto docDto) {
         Employee employee = employeeRepository.findById(employeeId)
-                .orElseThrow(() -> new RuntimeException("Employee not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Employee not found"));
                 
         Document document = new Document();
         document.setDocumentType(docDto.documentType());
@@ -100,7 +101,7 @@ public class EmployeeService {
     @Transactional
     public EmployeeDto addSkill(Long employeeId, SkillDto skillDto) {
         Employee employee = employeeRepository.findById(employeeId)
-                .orElseThrow(() -> new RuntimeException("Employee not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Employee not found"));
                 
         Skill skill = new Skill();
         skill.setName(skillDto.name());
